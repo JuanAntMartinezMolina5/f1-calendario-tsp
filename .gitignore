@@ -1,0 +1,15 @@
+# Compilación
+build/
+tsp
+*.o
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editores y sistema
+.vscode/
+.idea/
+cmake-build-*/
+.DS_Store

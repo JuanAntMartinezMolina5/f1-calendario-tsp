@@ -1,0 +1,32 @@
+#ifndef GRAFO_HPP
+#define GRAFO_HPP
+
+#include <string>
+#include <vector>
+
+// Matriz de costes: C[i][j] = distancia en km entre los circuitos i y j
+using Matriz = std::vector<std::vector<double>>;
+
+struct Circuito {
+    std::string id, nombre, pais, fecha;
+    double lat, lon;
+};
+
+struct Resultado {
+    std::vector<int> ruta;  // índices de los circuitos en orden de visita
+    double km;              // longitud total de la ruta
+    double ms;              // tiempo del algoritmo en milisegundos
+};
+
+// ---- Persona B: lectura de datos y matriz de costes ----
+std::vector<Circuito> leerCalendario(const std::string& fichero);
+Matriz matrizCostes(const std::vector<Circuito>& circuitos);
+
+// ---- Persona A: árbol de expansión mínimo y heurísticas ----
+// Coste del árbol de expansión mínimo (Prim) del subconjunto `nodos`
+double costeMST(const Matriz& C, const std::vector<int>& nodos);
+// Heurísticas del modelo camino (extremos 0 y n-1 fijos)
+Resultado vecinoMasCercano(const Matriz& C);
+Resultado dosOpt(const Matriz& C, std::vector<int> ruta);
+
+#endif
