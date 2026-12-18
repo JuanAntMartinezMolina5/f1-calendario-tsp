@@ -32,4 +32,5 @@ Resultado dosOpt(const Matriz& C, std::vector<int> ruta);
 Resultado fuerzaBruta(const Matriz& C);
 // Aproximación por árbol: Prim + recorrido en preorden (BPP)
 Resultado aproximacionArbol(const Matriz& C);
+
 #endif
