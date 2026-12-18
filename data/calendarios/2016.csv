@@ -1,0 +1,22 @@
+ronda,circuit_id,nombre,pais,lat,lon,fecha
+1,albert_park,Albert Park Grand Prix Circuit,Australia,-37.8497,144.968,2016-03-20
+2,bahrain,Bahrain International Circuit,Bahrain,26.0325,50.5106,2016-04-03
+3,shanghai,Shanghai International Circuit,China,31.3389,121.22,2016-04-17
+4,sochi,Sochi Autodrom,Russia,43.4057,39.9578,2016-05-01
+5,catalunya,Circuit de Barcelona-Catalunya,Spain,41.57,2.26111,2016-05-15
+6,monaco,Circuit de Monaco,Monaco,43.7347,7.42056,2016-05-29
+7,villeneuve,Circuit Gilles Villeneuve,Canada,45.5,-73.5228,2016-06-12
+8,baku,Baku City Circuit,Azerbaijan,40.3725,49.8533,2016-06-19
+9,red_bull_ring,Red Bull Ring,Austria,47.2197,14.7647,2016-07-03
+10,silverstone,Silverstone Circuit,UK,52.0786,-1.01694,2016-07-10
+11,hungaroring,Hungaroring,Hungary,47.5789,19.2486,2016-07-24
+12,hockenheimring,Hockenheimring,Germany,49.3278,8.56583,2016-07-31
+13,spa,Circuit de Spa-Francorchamps,Belgium,50.4372,5.97139,2016-08-28
+14,monza,Autodromo Nazionale di Monza,Italy,45.6156,9.28111,2016-09-04
+15,marina_bay,Marina Bay Street Circuit,Singapore,1.2914,103.864,2016-09-18
+16,sepang,Sepang International Circuit,Malaysia,2.76083,101.738,2016-10-02
+17,suzuka,Suzuka Circuit,Japan,34.8431,136.541,2016-10-09
+18,americas,Circuit of the Americas,USA,30.1328,-97.6411,2016-10-23
+19,rodriguez,Autódromo Hermanos Rodríguez,Mexico,19.4042,-99.0907,2016-10-30
+20,interlagos,Autódromo José Carlos Pace,Brazil,-23.7036,-46.6997,2016-11-13
+21,yas_marina,Yas Marina Circuit,UAE,24.4672,54.6031,2016-11-27

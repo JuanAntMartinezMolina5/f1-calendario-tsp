@@ -1,0 +1,20 @@
+ronda,circuit_id,nombre,pais,lat,lon,fecha
+1,albert_park,Albert Park Grand Prix Circuit,Australia,-37.8497,144.968,2015-03-15
+2,sepang,Sepang International Circuit,Malaysia,2.76083,101.738,2015-03-29
+3,shanghai,Shanghai International Circuit,China,31.3389,121.22,2015-04-12
+4,bahrain,Bahrain International Circuit,Bahrain,26.0325,50.5106,2015-04-19
+5,catalunya,Circuit de Barcelona-Catalunya,Spain,41.57,2.26111,2015-05-10
+6,monaco,Circuit de Monaco,Monaco,43.7347,7.42056,2015-05-24
+7,villeneuve,Circuit Gilles Villeneuve,Canada,45.5,-73.5228,2015-06-07
+8,red_bull_ring,Red Bull Ring,Austria,47.2197,14.7647,2015-06-21
+9,silverstone,Silverstone Circuit,UK,52.0786,-1.01694,2015-07-05
+10,hungaroring,Hungaroring,Hungary,47.5789,19.2486,2015-07-26
+11,spa,Circuit de Spa-Francorchamps,Belgium,50.4372,5.97139,2015-08-23
+12,monza,Autodromo Nazionale di Monza,Italy,45.6156,9.28111,2015-09-06
+13,marina_bay,Marina Bay Street Circuit,Singapore,1.2914,103.864,2015-09-20
+14,suzuka,Suzuka Circuit,Japan,34.8431,136.541,2015-09-27
+15,sochi,Sochi Autodrom,Russia,43.4057,39.9578,2015-10-11
+16,americas,Circuit of the Americas,USA,30.1328,-97.6411,2015-10-25
+17,rodriguez,Autódromo Hermanos Rodríguez,Mexico,19.4042,-99.0907,2015-11-01
+18,interlagos,Autódromo José Carlos Pace,Brazil,-23.7036,-46.6997,2015-11-15
+19,yas_marina,Yas Marina Circuit,UAE,24.4672,54.6031,2015-11-29

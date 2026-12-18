@@ -1,0 +1,22 @@
+ronda,circuit_id,nombre,pais,lat,lon,fecha
+1,albert_park,Albert Park Grand Prix Circuit,Australia,-37.8497,144.968,2018-03-25
+2,bahrain,Bahrain International Circuit,Bahrain,26.0325,50.5106,2018-04-08
+3,shanghai,Shanghai International Circuit,China,31.3389,121.22,2018-04-15
+4,baku,Baku City Circuit,Azerbaijan,40.3725,49.8533,2018-04-29
+5,catalunya,Circuit de Barcelona-Catalunya,Spain,41.57,2.26111,2018-05-13
+6,monaco,Circuit de Monaco,Monaco,43.7347,7.42056,2018-05-27
+7,villeneuve,Circuit Gilles Villeneuve,Canada,45.5,-73.5228,2018-06-10
+8,ricard,Circuit Paul Ricard,France,43.2506,5.79167,2018-06-24
+9,red_bull_ring,Red Bull Ring,Austria,47.2197,14.7647,2018-07-01
+10,silverstone,Silverstone Circuit,UK,52.0786,-1.01694,2018-07-08
+11,hockenheimring,Hockenheimring,Germany,49.3278,8.56583,2018-07-22
+12,hungaroring,Hungaroring,Hungary,47.5789,19.2486,2018-07-29
+13,spa,Circuit de Spa-Francorchamps,Belgium,50.4372,5.97139,2018-08-26
+14,monza,Autodromo Nazionale di Monza,Italy,45.6156,9.28111,2018-09-02
+15,marina_bay,Marina Bay Street Circuit,Singapore,1.2914,103.864,2018-09-16
+16,sochi,Sochi Autodrom,Russia,43.4057,39.9578,2018-09-30
+17,suzuka,Suzuka Circuit,Japan,34.8431,136.541,2018-10-07
+18,americas,Circuit of the Americas,USA,30.1328,-97.6411,2018-10-21
+19,rodriguez,Autódromo Hermanos Rodríguez,Mexico,19.4042,-99.0907,2018-10-28
+20,interlagos,Autódromo José Carlos Pace,Brazil,-23.7036,-46.6997,2018-11-11
+21,yas_marina,Yas Marina Circuit,UAE,24.4672,54.6031,2018-11-25
