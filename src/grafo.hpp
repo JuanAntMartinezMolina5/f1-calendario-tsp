@@ -28,5 +28,9 @@ double costeMST(const Matriz& C, const std::vector<int>& nodos);
 // Heurísticas del modelo camino (extremos 0 y n-1 fijos)
 Resultado vecinoMasCercano(const Matriz& C);
 Resultado dosOpt(const Matriz& C, std::vector<int> ruta);
+// Fuerza bruta (solo para pruebas, n <= 12)
+Resultado fuerzaBruta(const Matriz& C);
+// Aproximación por árbol: Prim + recorrido en preorden (BPP)
+Resultado aproximacionArbol(const Matriz& C);
 
 #endif
