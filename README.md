@@ -18,7 +18,7 @@ Proyecto de Algoritmos y Estructuras de Datos I (Universidad de Murcia, 2026/27)
 
 ## Datos
 
-API Jolpica-F1: `https://api.jolpi.ca/ergast/f1/<año>/races.json`. Fecha de descarga: pendiente.
+API Jolpica-F1: `https://api.jolpi.ca/ergast/f1/<año>/races.json`. Fecha de descarga: 18 de diciembre de 2026.
 
 Formato de `data/calendarios/<año>.csv`: `ronda,circuit_id,nombre,pais,lat,lon,fecha`
 
