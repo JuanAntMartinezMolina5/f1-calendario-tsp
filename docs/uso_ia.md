@@ -10,3 +10,4 @@
 | 2026-12-18 | A | Claude | Vecino más cercano y 2-opt | Usado tal cual tras entenderlo | tests/test_heuristicas.cpp; valores comprobados con un cálculo independiente |
 | 2026-12-18 | A | Claude | Fuerza bruta | Usado tal cual tras entenderlo | tests/test_fuerza_bruta.cpp; valores comprobados con un cálculo independiente |
 | 2026-12-18 | A | Claude | Scripts de descarga y preparación de datos | Usado tal cual; apunté la fecha de descarga en el README | Número de carreras por temporada y km de 2026 con ./tsp |
+| 2026-12-19 | A | Claude | Aproximación por árbol (Prim + preorden) y su cota en el modelo camino | Usado tal cual tras entender la demostración de la cota | tests/test_aproximacion.cpp |
