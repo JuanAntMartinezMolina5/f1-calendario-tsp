@@ -14,3 +14,4 @@
 | 2026-12-19 | A | Claude | Aproximación por árbol (Prim + preorden) y su cota en el modelo camino | Usado tal cual tras entender la demostración de la cota | tests/test_aproximacion.cpp |
 | 2026-12-19 | B | ChatGPT | Corregir la comprobación de comandos de `main.cpp` y mejorar la ramificación y poda: cota con el árbol de Prim, candidatos por distancia, ruta inicial con 2-opt y descarte de prefijos que llegan al mismo estado con más coste | Código generado por ChatGPT, usado tal cual | `tests/test_ramificacion_poda.cpp`: 20 subconjuntos frente a fuerza bruta y óptimos de 2026 (52.924,2 y 54.693,1 km) |
 | 2026-12-19 | A | Claude | Integración de nn, 2opt, aprox y fuerza en main.cpp | Adaptado al main.cpp de B | Tabla de valores esperados del paso 7 |
+| 2026-12-20 | A | Claude | Scripts de los experimentos E1 y E5, gráficas y mapa | Usado tal cual | Valores de referencia de 2026 y del planificado |
