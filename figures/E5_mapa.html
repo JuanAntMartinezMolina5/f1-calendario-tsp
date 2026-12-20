@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4e555f42d24e45551869b74698fc6b7d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_4e555f42d24e45551869b74698fc6b7d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4e555f42d24e45551869b74698fc6b7d = L.map(
+                "map_4e555f42d24e45551869b74698fc6b7d",
+                {
+                    center: [25.0, 20.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d68c530a515930e02a253d6ee823dc82 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d68c530a515930e02a253d6ee823dc82.addTo(map_4e555f42d24e45551869b74698fc6b7d);
+        
+    
+            var feature_group_3716814bf794ce8d9d26d902446eb8ba = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_78015d750f2451ded634d09e830c436e = L.polyline(
+                [[[-37.8497, 144.968], [31.3389, 121.22], [34.8431, 136.541], [26.0325, 50.5106], [21.6319, 39.1044], [25.9581, -80.2389], [45.5, -73.5228], [43.7347, 7.42056], [41.57, 2.26111], [47.2197, 14.7647], [52.0786, -1.01694], [50.4372, 5.97139], [47.5789, 19.2486], [52.3888, 4.54092], [45.6156, 9.28111], [40.46528, -3.61528], [40.3725, 49.8533], [1.2914, 103.864], [15.145907813185154, 180.0]], [[15.145907813185154, -180.0], [30.1328, -97.6411], [19.4042, -99.0907], [-23.7036, -46.6997], [36.1147, -115.173], [25.49, 51.4542], [24.4672, 54.6031]]],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#6b6b6b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            var circle_marker_847288b1bdf52264d6ac2cd304ad509f = L.circleMarker(
+                [-37.8497, 144.968],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_847288b1bdf52264d6ac2cd304ad509f.bindTooltip(
+                `<div>
+                     1. Albert Park Grand Prix Circuit (Australia)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_260a80b4e8ab680504881c1f0d1ef59b = L.circleMarker(
+                [31.3389, 121.22],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_260a80b4e8ab680504881c1f0d1ef59b.bindTooltip(
+                `<div>
+                     2. Shanghai International Circuit (China)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8a45f8b69b66dcd9908a4ea012f0866 = L.circleMarker(
+                [34.8431, 136.541],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_c8a45f8b69b66dcd9908a4ea012f0866.bindTooltip(
+                `<div>
+                     3. Suzuka Circuit (Japan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05d5e15a33cd336d48cc016e5c971fcb = L.circleMarker(
+                [26.0325, 50.5106],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_05d5e15a33cd336d48cc016e5c971fcb.bindTooltip(
+                `<div>
+                     4. Bahrain International Circuit (Bahrain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50d46a932331635af4512a7824a1af01 = L.circleMarker(
+                [21.6319, 39.1044],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_50d46a932331635af4512a7824a1af01.bindTooltip(
+                `<div>
+                     5. Jeddah Corniche Circuit (Saudi Arabia)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86f1aa675da61b93c5d7530fc3cb9068 = L.circleMarker(
+                [25.9581, -80.2389],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_86f1aa675da61b93c5d7530fc3cb9068.bindTooltip(
+                `<div>
+                     6. Miami International Autodrome (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_876db20c5694f0ed95fcafb590b246ae = L.circleMarker(
+                [45.5, -73.5228],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_876db20c5694f0ed95fcafb590b246ae.bindTooltip(
+                `<div>
+                     7. Circuit Gilles Villeneuve (Canada)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0dd9f9dae86b32085ac95dc1699e1686 = L.circleMarker(
+                [43.7347, 7.42056],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_0dd9f9dae86b32085ac95dc1699e1686.bindTooltip(
+                `<div>
+                     8. Circuit de Monaco (Monaco)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdb565841c1ad5ed4d59a3d4c2ada3f0 = L.circleMarker(
+                [41.57, 2.26111],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_cdb565841c1ad5ed4d59a3d4c2ada3f0.bindTooltip(
+                `<div>
+                     9. Circuit de Barcelona-Catalunya (Spain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_61162794c9ba0310baa215a8e005b40f = L.circleMarker(
+                [47.2197, 14.7647],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_61162794c9ba0310baa215a8e005b40f.bindTooltip(
+                `<div>
+                     10. Red Bull Ring (Austria)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4750de2ab4af6f0f100b2ffb3ddd14f6 = L.circleMarker(
+                [52.0786, -1.01694],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_4750de2ab4af6f0f100b2ffb3ddd14f6.bindTooltip(
+                `<div>
+                     11. Silverstone Circuit (UK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_baa89ec68520768c65a361c6af41e378 = L.circleMarker(
+                [50.4372, 5.97139],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_baa89ec68520768c65a361c6af41e378.bindTooltip(
+                `<div>
+                     12. Circuit de Spa-Francorchamps (Belgium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b80b5f81e3eeaaab42b9f773ba2e63c7 = L.circleMarker(
+                [47.5789, 19.2486],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_b80b5f81e3eeaaab42b9f773ba2e63c7.bindTooltip(
+                `<div>
+                     13. Hungaroring (Hungary)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ceab9e4d141b11fd0aed742d900196d1 = L.circleMarker(
+                [52.3888, 4.54092],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_ceab9e4d141b11fd0aed742d900196d1.bindTooltip(
+                `<div>
+                     14. Circuit Park Zandvoort (Netherlands)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd0c19a49b1ae39b767f261bbef54a77 = L.circleMarker(
+                [45.6156, 9.28111],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_fd0c19a49b1ae39b767f261bbef54a77.bindTooltip(
+                `<div>
+                     15. Autodromo Nazionale di Monza (Italy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bf2cc76cd3a8e0ec4401287dc0777fd = L.circleMarker(
+                [40.46528, -3.61528],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_0bf2cc76cd3a8e0ec4401287dc0777fd.bindTooltip(
+                `<div>
+                     16. Madring (Spain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae8932443f48adb92fc3f7c633589104 = L.circleMarker(
+                [40.3725, 49.8533],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_ae8932443f48adb92fc3f7c633589104.bindTooltip(
+                `<div>
+                     17. Baku City Circuit (Azerbaijan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8040bbf313d671af77ecdec36792ced5 = L.circleMarker(
+                [1.2914, 103.864],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_8040bbf313d671af77ecdec36792ced5.bindTooltip(
+                `<div>
+                     18. Marina Bay Street Circuit (Singapore)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3bdc28858d4bd43dc7014039b98f1db0 = L.circleMarker(
+                [30.1328, -97.6411],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_3bdc28858d4bd43dc7014039b98f1db0.bindTooltip(
+                `<div>
+                     19. Circuit of the Americas (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b9ee90fbfd29da3a709c86ef4b9ec437 = L.circleMarker(
+                [19.4042, -99.0907],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_b9ee90fbfd29da3a709c86ef4b9ec437.bindTooltip(
+                `<div>
+                     20. Autódromo Hermanos Rodríguez (Mexico)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77d0b7b84a25394f17b7a03e5a8d9483 = L.circleMarker(
+                [-23.7036, -46.6997],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_77d0b7b84a25394f17b7a03e5a8d9483.bindTooltip(
+                `<div>
+                     21. Autódromo José Carlos Pace (Brazil)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_baa6752a600a7d4b2ed56496ab691fc5 = L.circleMarker(
+                [36.1147, -115.173],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_baa6752a600a7d4b2ed56496ab691fc5.bindTooltip(
+                `<div>
+                     22. Las Vegas Strip Street Circuit (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05c33f03127e9ec80125ec5aacd886e4 = L.circleMarker(
+                [25.49, 51.4542],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_05c33f03127e9ec80125ec5aacd886e4.bindTooltip(
+                `<div>
+                     23. Lusail International Circuit (Qatar)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4cda5ee57f00a8227d6e849ddad211e7 = L.circleMarker(
+                [24.4672, 54.6031],
+                {"bubblingMouseEvents": true, "color": "#6b6b6b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6b6b6b", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3716814bf794ce8d9d26d902446eb8ba);
+        
+    
+            circle_marker_4cda5ee57f00a8227d6e849ddad211e7.bindTooltip(
+                `<div>
+                     24. Yas Marina Circuit (UAE)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_f5c91c0776329379497405840e3b4aba = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_bb8413cd514bbdfa2979da72b6f6081d = L.polyline(
+                [[[-37.8497, 144.968], [31.3389, 121.22], [34.8431, 136.541], [32.147017431980565, 180.0]], [[32.147017431980565, -180.0], [25.9581, -80.2389], [45.5, -73.5228], [43.7347, 7.42056], [41.57, 2.26111], [47.2197, 14.7647], [52.0786, -1.01694], [50.4372, 5.97139], [47.5789, 19.2486], [52.3888, 4.54092], [45.6156, 9.28111], [40.46528, -3.61528], [40.3725, 49.8533], [2.76083, 101.738], [1.2914, 103.864], [15.145907813185154, 180.0]], [[15.145907813185154, -180.0], [30.1328, -97.6411], [19.4042, -99.0907], [-23.7036, -46.6997], [36.1147, -115.173], [25.49, 51.4542], [24.4672, 54.6031]]],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#257de0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            var circle_marker_7fda0bc8395ca573aaad62a611aadf3a = L.circleMarker(
+                [-37.8497, 144.968],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_7fda0bc8395ca573aaad62a611aadf3a.bindTooltip(
+                `<div>
+                     1. Albert Park Grand Prix Circuit (Australia)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf47429f02f5b51f8950f2f09aa8e000 = L.circleMarker(
+                [31.3389, 121.22],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_cf47429f02f5b51f8950f2f09aa8e000.bindTooltip(
+                `<div>
+                     2. Shanghai International Circuit (China)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21655f316a77a0176d0636acdb946e2f = L.circleMarker(
+                [34.8431, 136.541],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_21655f316a77a0176d0636acdb946e2f.bindTooltip(
+                `<div>
+                     3. Suzuka Circuit (Japan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca6e95fd1c6001eb011458daa4f8623b = L.circleMarker(
+                [25.9581, -80.2389],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_ca6e95fd1c6001eb011458daa4f8623b.bindTooltip(
+                `<div>
+                     4. Miami International Autodrome (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7111dafc9f7f67e8a344abcfe554495 = L.circleMarker(
+                [45.5, -73.5228],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_e7111dafc9f7f67e8a344abcfe554495.bindTooltip(
+                `<div>
+                     5. Circuit Gilles Villeneuve (Canada)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1de6692e111161fbd229dceb50f7bed = L.circleMarker(
+                [43.7347, 7.42056],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_a1de6692e111161fbd229dceb50f7bed.bindTooltip(
+                `<div>
+                     6. Circuit de Monaco (Monaco)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e2827b858e72e4772e84830ed70c022 = L.circleMarker(
+                [41.57, 2.26111],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_5e2827b858e72e4772e84830ed70c022.bindTooltip(
+                `<div>
+                     7. Circuit de Barcelona-Catalunya (Spain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d50cb82999623255f8b1ccc533056b8a = L.circleMarker(
+                [47.2197, 14.7647],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_d50cb82999623255f8b1ccc533056b8a.bindTooltip(
+                `<div>
+                     8. Red Bull Ring (Austria)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb1ab17db699d71f19c6d5838ce53260 = L.circleMarker(
+                [52.0786, -1.01694],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_eb1ab17db699d71f19c6d5838ce53260.bindTooltip(
+                `<div>
+                     9. Silverstone Circuit (UK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4c70bf4f471ff94d996251ec20151ed = L.circleMarker(
+                [50.4372, 5.97139],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_d4c70bf4f471ff94d996251ec20151ed.bindTooltip(
+                `<div>
+                     10. Circuit de Spa-Francorchamps (Belgium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b88cc0f5fd9f84c2a0f72dee34a96cec = L.circleMarker(
+                [47.5789, 19.2486],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_b88cc0f5fd9f84c2a0f72dee34a96cec.bindTooltip(
+                `<div>
+                     11. Hungaroring (Hungary)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54d961c7016b7c940b8e92ff9f2216ac = L.circleMarker(
+                [52.3888, 4.54092],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_54d961c7016b7c940b8e92ff9f2216ac.bindTooltip(
+                `<div>
+                     12. Circuit Park Zandvoort (Netherlands)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_623158351a8c14f4f62e33161afa6ba3 = L.circleMarker(
+                [45.6156, 9.28111],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_623158351a8c14f4f62e33161afa6ba3.bindTooltip(
+                `<div>
+                     13. Autodromo Nazionale di Monza (Italy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4025fcb957d5a72e9a2c582e243fe9c = L.circleMarker(
+                [40.46528, -3.61528],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_b4025fcb957d5a72e9a2c582e243fe9c.bindTooltip(
+                `<div>
+                     14. Madring (Spain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e28647e789fa7d1ccfad14b8f5be817 = L.circleMarker(
+                [40.3725, 49.8533],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_1e28647e789fa7d1ccfad14b8f5be817.bindTooltip(
+                `<div>
+                     15. Baku City Circuit (Azerbaijan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_caee24235e31886cd68213e41afb94ce = L.circleMarker(
+                [2.76083, 101.738],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_caee24235e31886cd68213e41afb94ce.bindTooltip(
+                `<div>
+                     16. Sepang International Circuit (Malaysia)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f0cfb1effcfcf3a645d8a8bc6a1303a = L.circleMarker(
+                [1.2914, 103.864],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_2f0cfb1effcfcf3a645d8a8bc6a1303a.bindTooltip(
+                `<div>
+                     17. Marina Bay Street Circuit (Singapore)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd8e985a981600f77739c6599bd72eb5 = L.circleMarker(
+                [30.1328, -97.6411],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_dd8e985a981600f77739c6599bd72eb5.bindTooltip(
+                `<div>
+                     18. Circuit of the Americas (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_deaaf73a6c4d2b39f9d5a44395dce3f6 = L.circleMarker(
+                [19.4042, -99.0907],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_deaaf73a6c4d2b39f9d5a44395dce3f6.bindTooltip(
+                `<div>
+                     19. Autódromo Hermanos Rodríguez (Mexico)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2394a4602a0ef1e7f73fc53ab52a8358 = L.circleMarker(
+                [-23.7036, -46.6997],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_2394a4602a0ef1e7f73fc53ab52a8358.bindTooltip(
+                `<div>
+                     20. Autódromo José Carlos Pace (Brazil)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5498d376e7eb19547f9e59fc3489e3a3 = L.circleMarker(
+                [36.1147, -115.173],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_5498d376e7eb19547f9e59fc3489e3a3.bindTooltip(
+                `<div>
+                     21. Las Vegas Strip Street Circuit (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a337654fa0fd742bc3e25556f59d086 = L.circleMarker(
+                [25.49, 51.4542],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_2a337654fa0fd742bc3e25556f59d086.bindTooltip(
+                `<div>
+                     22. Lusail International Circuit (Qatar)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d69a5b0fcf90bdbf13af6a65eb61b94 = L.circleMarker(
+                [24.4672, 54.6031],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5c91c0776329379497405840e3b4aba);
+        
+    
+            circle_marker_3d69a5b0fcf90bdbf13af6a65eb61b94.bindTooltip(
+                `<div>
+                     23. Yas Marina Circuit (UAE)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_f5c91c0776329379497405840e3b4aba.addTo(map_4e555f42d24e45551869b74698fc6b7d);
+        
+    
+            var feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_2be2ca8376945916560cb94494ebd058 = L.polyline(
+                [[[-37.8497, 144.968], [1.2914, 103.864], [2.76083, 101.738], [31.3389, 121.22], [34.8431, 136.541], [35.35343803446429, 180.0]], [[35.35343803446429, -180.0], [36.1147, -115.173], [19.4042, -99.0907], [30.1328, -97.6411], [45.5, -73.5228], [25.9581, -80.2389], [-23.7036, -46.6997], [40.46528, -3.61528], [41.57, 2.26111], [43.7347, 7.42056], [45.6156, 9.28111], [52.0786, -1.01694], [52.3888, 4.54092], [50.4372, 5.97139], [47.2197, 14.7647], [47.5789, 19.2486], [40.3725, 49.8533], [25.49, 51.4542], [24.4672, 54.6031]]],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f47230", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            var circle_marker_6a854a2f434fa33b7bfd487e7626f68a = L.circleMarker(
+                [-37.8497, 144.968],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_6a854a2f434fa33b7bfd487e7626f68a.bindTooltip(
+                `<div>
+                     1. Albert Park Grand Prix Circuit (Australia)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3053c213fb7d9fd9271ae7ece8540a4e = L.circleMarker(
+                [1.2914, 103.864],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_3053c213fb7d9fd9271ae7ece8540a4e.bindTooltip(
+                `<div>
+                     2. Marina Bay Street Circuit (Singapore)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3a7f97cd2a61aff4dcca48121600789 = L.circleMarker(
+                [2.76083, 101.738],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_b3a7f97cd2a61aff4dcca48121600789.bindTooltip(
+                `<div>
+                     3. Sepang International Circuit (Malaysia)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c866e51245f09261e54e662b36695d71 = L.circleMarker(
+                [31.3389, 121.22],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_c866e51245f09261e54e662b36695d71.bindTooltip(
+                `<div>
+                     4. Shanghai International Circuit (China)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f877dffa78b6916b74b697ac594944a4 = L.circleMarker(
+                [34.8431, 136.541],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_f877dffa78b6916b74b697ac594944a4.bindTooltip(
+                `<div>
+                     5. Suzuka Circuit (Japan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9c19b4f03badf1832abbb2a3bcb9102 = L.circleMarker(
+                [36.1147, -115.173],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_c9c19b4f03badf1832abbb2a3bcb9102.bindTooltip(
+                `<div>
+                     6. Las Vegas Strip Street Circuit (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e52b1f725c5a513bc0be10c3b4e44b89 = L.circleMarker(
+                [19.4042, -99.0907],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_e52b1f725c5a513bc0be10c3b4e44b89.bindTooltip(
+                `<div>
+                     7. Autódromo Hermanos Rodríguez (Mexico)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa10c48b5367e9baa61659f6d9ab9005 = L.circleMarker(
+                [30.1328, -97.6411],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_aa10c48b5367e9baa61659f6d9ab9005.bindTooltip(
+                `<div>
+                     8. Circuit of the Americas (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4c6c1bc33f3377c2e30e5e316d2aba3 = L.circleMarker(
+                [45.5, -73.5228],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_b4c6c1bc33f3377c2e30e5e316d2aba3.bindTooltip(
+                `<div>
+                     9. Circuit Gilles Villeneuve (Canada)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_675b2c9e2385fcfa25829faabdf9a0dc = L.circleMarker(
+                [25.9581, -80.2389],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_675b2c9e2385fcfa25829faabdf9a0dc.bindTooltip(
+                `<div>
+                     10. Miami International Autodrome (USA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d873f0a27529bf7d0bc6439e47859305 = L.circleMarker(
+                [-23.7036, -46.6997],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_d873f0a27529bf7d0bc6439e47859305.bindTooltip(
+                `<div>
+                     11. Autódromo José Carlos Pace (Brazil)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5bf7435f9322f016a60178d2f5559a3a = L.circleMarker(
+                [40.46528, -3.61528],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_5bf7435f9322f016a60178d2f5559a3a.bindTooltip(
+                `<div>
+                     12. Madring (Spain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ef5cb1c067540b7fec1bbfd005c9f7a = L.circleMarker(
+                [41.57, 2.26111],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_3ef5cb1c067540b7fec1bbfd005c9f7a.bindTooltip(
+                `<div>
+                     13. Circuit de Barcelona-Catalunya (Spain)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac969a1c6b977270fc94788b1b841068 = L.circleMarker(
+                [43.7347, 7.42056],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_ac969a1c6b977270fc94788b1b841068.bindTooltip(
+                `<div>
+                     14. Circuit de Monaco (Monaco)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af915b040cbc991de9fa8e46bef83929 = L.circleMarker(
+                [45.6156, 9.28111],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_af915b040cbc991de9fa8e46bef83929.bindTooltip(
+                `<div>
+                     15. Autodromo Nazionale di Monza (Italy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81c2da1911df2a35f633c70f116ace47 = L.circleMarker(
+                [52.0786, -1.01694],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_81c2da1911df2a35f633c70f116ace47.bindTooltip(
+                `<div>
+                     16. Silverstone Circuit (UK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ca74bf8cbd034f6c050c3ac89c0ce25 = L.circleMarker(
+                [52.3888, 4.54092],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_7ca74bf8cbd034f6c050c3ac89c0ce25.bindTooltip(
+                `<div>
+                     17. Circuit Park Zandvoort (Netherlands)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de468eda16d3f418b3f549e6e4901c33 = L.circleMarker(
+                [50.4372, 5.97139],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_de468eda16d3f418b3f549e6e4901c33.bindTooltip(
+                `<div>
+                     18. Circuit de Spa-Francorchamps (Belgium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50aa0c0237712849bef37d7280dc0543 = L.circleMarker(
+                [47.2197, 14.7647],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_50aa0c0237712849bef37d7280dc0543.bindTooltip(
+                `<div>
+                     19. Red Bull Ring (Austria)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87ed2b1df6dd3422b6e39a13df979719 = L.circleMarker(
+                [47.5789, 19.2486],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_87ed2b1df6dd3422b6e39a13df979719.bindTooltip(
+                `<div>
+                     20. Hungaroring (Hungary)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9cf317abd7fb06b2728aa72be6c0940c = L.circleMarker(
+                [40.3725, 49.8533],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_9cf317abd7fb06b2728aa72be6c0940c.bindTooltip(
+                `<div>
+                     21. Baku City Circuit (Azerbaijan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0692bdc173abdf18a5cb1e46addc4c53 = L.circleMarker(
+                [25.49, 51.4542],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_0692bdc173abdf18a5cb1e46addc4c53.bindTooltip(
+                `<div>
+                     22. Lusail International Circuit (Qatar)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c8d01ca6a3f88cbbb323b5a885f817c = L.circleMarker(
+                [24.4672, 54.6031],
+                {"bubblingMouseEvents": true, "color": "#f47230", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f47230", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0);
+        
+    
+            circle_marker_5c8d01ca6a3f88cbbb323b5a885f817c.bindTooltip(
+                `<div>
+                     23. Yas Marina Circuit (UAE)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0.addTo(map_4e555f42d24e45551869b74698fc6b7d);
+        
+    
+            var layer_control_3aa00125bc51de7eed825fdd8f049d06_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_d68c530a515930e02a253d6ee823dc82,
+                },
+                overlays :  {
+                    "2026 planificado: orden oficial" : feature_group_3716814bf794ce8d9d26d902446eb8ba,
+                    "2026 disputado: orden oficial" : feature_group_f5c91c0776329379497405840e3b4aba,
+                    "2026 disputado: orden \u00f3ptimo" : feature_group_2e1b78a00c1a05eb21656ca0fbd3f3e0,
+                },
+            };
+            let layer_control_3aa00125bc51de7eed825fdd8f049d06 = L.control.layers(
+                layer_control_3aa00125bc51de7eed825fdd8f049d06_layers.base_layers,
+                layer_control_3aa00125bc51de7eed825fdd8f049d06_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_4e555f42d24e45551869b74698fc6b7d);
+
+        
+</script>
+</html>
