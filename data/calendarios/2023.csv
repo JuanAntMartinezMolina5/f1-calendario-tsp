@@ -1,0 +1,23 @@
+ronda,circuit_id,nombre,pais,lat,lon,fecha
+1,bahrain,Bahrain International Circuit,Bahrain,26.0325,50.5106,2023-03-05
+2,jeddah,Jeddah Corniche Circuit,Saudi Arabia,21.6319,39.1044,2023-03-19
+3,albert_park,Albert Park Grand Prix Circuit,Australia,-37.8497,144.968,2023-04-02
+4,baku,Baku City Circuit,Azerbaijan,40.3725,49.8533,2023-04-30
+5,miami,Miami International Autodrome,USA,25.9581,-80.2389,2023-05-07
+6,monaco,Circuit de Monaco,Monaco,43.7347,7.42056,2023-05-28
+7,catalunya,Circuit de Barcelona-Catalunya,Spain,41.57,2.26111,2023-06-04
+8,villeneuve,Circuit Gilles Villeneuve,Canada,45.5,-73.5228,2023-06-18
+9,red_bull_ring,Red Bull Ring,Austria,47.2197,14.7647,2023-07-02
+10,silverstone,Silverstone Circuit,UK,52.0786,-1.01694,2023-07-09
+11,hungaroring,Hungaroring,Hungary,47.5789,19.2486,2023-07-23
+12,spa,Circuit de Spa-Francorchamps,Belgium,50.4372,5.97139,2023-07-30
+13,zandvoort,Circuit Park Zandvoort,Netherlands,52.3888,4.54092,2023-08-27
+14,monza,Autodromo Nazionale di Monza,Italy,45.6156,9.28111,2023-09-03
+15,marina_bay,Marina Bay Street Circuit,Singapore,1.2914,103.864,2023-09-17
+16,suzuka,Suzuka Circuit,Japan,34.8431,136.541,2023-09-24
+17,losail,Lusail International Circuit,Qatar,25.49,51.4542,2023-10-08
+18,americas,Circuit of the Americas,USA,30.1328,-97.6411,2023-10-22
+19,rodriguez,Autódromo Hermanos Rodríguez,Mexico,19.4042,-99.0907,2023-10-29
+20,interlagos,Autódromo José Carlos Pace,Brazil,-23.7036,-46.6997,2023-11-05
+21,vegas,Las Vegas Strip Street Circuit,USA,36.1147,-115.173,2023-11-19
+22,yas_marina,Yas Marina Circuit,UAE,24.4672,54.6031,2023-11-26
