@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
     if (std::find(algoritmos.begin(), algoritmos.end(), algoritmo) == algoritmos.end() || !modeloValido) {
         std::cerr << "Algoritmos: oficial, bb, nn, 2opt, aprox, fuerza, hk, bbr2, bbr3, bbr4. "
                      "Modelos: camino o ciclo (bbr2, bbr3 y bbr4 solo con camino)\n";
-	return 1;
+        return 1;
     }
 
     try {
