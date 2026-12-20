@@ -25,6 +25,7 @@ double kmRuta(const Matriz& C, const std::vector<int>& ruta);
 Resultado ramificacionPoda(const Matriz& C);
 bool verificarFloyd(const Matriz& C);
 Resultado heldKarp(const Matriz& C);
+Resultado ramificacionPodaRestricciones(const Matriz& C, const std::vector<Circuito>& circuitos, int nivel);
 // ---- Persona A: árbol de expansión mínimo y heurísticas ----
 // Coste del árbol de expansión mínimo (Prim) del subconjunto `nodos`
 double costeMST(const Matriz& C, const std::vector<int>& nodos);
