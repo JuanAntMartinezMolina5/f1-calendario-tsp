@@ -16,3 +16,4 @@
 | 2026-12-19 | A | Claude | Integración de nn, 2opt, aprox y fuerza en main.cpp | Adaptado al main.cpp de B | Tabla de valores esperados del paso 7 |
 | 2026-12-20 | A | Claude | Scripts de los experimentos E1 y E5, gráficas y mapa | Usado tal cual | Valores de referencia de 2026 y del planificado |
 | 2026-12-19 | B | ChatGPT | Comprobar la desigualdad triangular con Floyd | Código generado por ChatGPT, usado tal cual | `tests/test_floyd.cpp`: las 12 temporadas sin atajos y dos matrices de control |
+| 2026-12-19 | B | ChatGPT | Held-Karp como segundo método exacto, con reconstrucción de la ruta | Código generado por ChatGPT, usado tal cual; comando `hk` añadido a `main.cpp` | `tests/test_held_karp.cpp`: fuerza bruta en casos pequeños, mismo óptimo que la ramificación y poda en 2026 y rechazo de n > 25 |

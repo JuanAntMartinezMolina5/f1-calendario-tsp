@@ -14,9 +14,9 @@ int main(int argc, char* argv[]) {
         const std::string algoritmo = argv[2];
     const std::string modelo = argv[3];
 
-    const std::vector<std::string> algoritmos = {"oficial", "bb", "nn", "2opt", "aprox", "fuerza"};
+    const std::vector<std::string> algoritmos = {"oficial", "bb", "nn", "2opt", "aprox", "fuerza", "hk"};
     if (std::find(algoritmos.begin(), algoritmos.end(), algoritmo) == algoritmos.end() || modelo != "camino") {
-        std::cerr << "Algoritmos: oficial, bb, nn, 2opt, aprox, fuerza. Modelo: camino\n";
+        std::cerr << "Algoritmos: oficial, bb, nn, 2opt, aprox, fuerza, hk. Modelo: camino\n";
         return 1;
     }
 
@@ -37,6 +37,8 @@ int main(int argc, char* argv[]) {
             resultado = aproximacionArbol(costes);
         } else if (algoritmo == "fuerza") {
             resultado = fuerzaBruta(costes);
+        } else if (algoritmo == "hk") {
+            resultado = heldKarp(costes);
         } else {
             const auto inicio = std::chrono::steady_clock::now();
             resultado.ruta.resize(circuitos.size());
