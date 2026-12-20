@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
         const std::string algoritmo = argv[2];
     const std::string modelo = argv[3];
 
-    if (algoritmo != "oficial" && modelo != "camino") {
+    if ((algoritmo != "oficial" && algoritmo != "bb") || modelo != "camino") {
         std::cerr << "Comandos disponibles: oficial camino, bb camino\n";
         return 1;
     }
