@@ -13,8 +13,8 @@ int main(int argc, char* argv[]) {
         const std::string algoritmo = argv[2];
     const std::string modelo = argv[3];
 
-    if (algoritmo != "oficial" || modelo != "camino") {
-        std::cerr << "Por ahora solo está disponible: oficial camino\n";
+    if ((algoritmo != "oficial" && algoritmo != "bb") || modelo != "camino") {
+        std::cerr << "Comandos disponibles: oficial camino, bb camino\n";
         return 1;
     }
 
@@ -22,12 +22,21 @@ int main(int argc, char* argv[]) {
         const auto circuitos = leerCalendario(argv[1]);
         const Matriz costes = matrizCostes(circuitos);
 
-        const auto inicio = std::chrono::steady_clock::now();
-        std::vector<int> ruta(circuitos.size());
-        std::iota(ruta.begin(), ruta.end(), 0);
-        const double km = kmRuta(costes, ruta);
-        const auto fin = std::chrono::steady_clock::now();
-        const double ms = std::chrono::duration<double, std::milli>(fin - inicio).count();
+                Resultado resultado{};
+        if (algoritmo == "bb") {
+            resultado = ramificacionPoda(costes);
+        } else {
+            const auto inicio = std::chrono::steady_clock::now();
+            resultado.ruta.resize(circuitos.size());
+            std::iota(resultado.ruta.begin(), resultado.ruta.end(), 0);
+            resultado.km = kmRuta(costes, resultado.ruta);
+            const auto fin = std::chrono::steady_clock::now();
+            resultado.ms = std::chrono::duration<double, std::milli>(fin - inicio).count();
+        }
+
+        const auto& ruta = resultado.ruta;
+        const double km = resultado.km;
+        const double ms = resultado.ms;
 
         std::cout << "-,-," << algoritmo << ',' << modelo << ','
                   << ruta.size() << ',' << std::fixed << std::setprecision(1)

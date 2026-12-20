@@ -22,6 +22,7 @@ struct Resultado {
 std::vector<Circuito> leerCalendario(const std::string& fichero);
 Matriz matrizCostes(const std::vector<Circuito>& circuitos);
 double kmRuta(const Matriz& C, const std::vector<int>& ruta);
+Resultado ramificacionPoda(const Matriz& C);
 // ---- Persona A: árbol de expansión mínimo y heurísticas ----
 // Coste del árbol de expansión mínimo (Prim) del subconjunto `nodos`
 double costeMST(const Matriz& C, const std::vector<int>& nodos);
