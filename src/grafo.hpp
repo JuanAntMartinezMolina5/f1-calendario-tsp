@@ -36,5 +36,7 @@ Resultado dosOpt(const Matriz& C, std::vector<int> ruta);
 Resultado fuerzaBruta(const Matriz& C);
 // Aproximación por árbol: Prim + recorrido en preorden (BPP)
 Resultado aproximacionArbol(const Matriz& C);
+// Modelo ciclo: la misma matriz con una copia del vértice 0 al final
+Matriz matrizCiclo(const Matriz& C);
 
 #endif
