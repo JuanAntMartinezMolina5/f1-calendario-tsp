@@ -16,8 +16,8 @@ int main(int argc, char* argv[]) {
 
     const std::vector<std::string> algoritmos = {"oficial", "bb", "nn", "2opt", "aprox", "fuerza"};
     if (std::find(algoritmos.begin(), algoritmos.end(), algoritmo) == algoritmos.end() || modelo != "camino") {
-    	std::cerr << "Algoritmos: oficial, bb, nn, 2opt, aprox, fuerza. Modelo: camino\n";
-    	return 1;
+        std::cerr << "Algoritmos: oficial, bb, nn, 2opt, aprox, fuerza. Modelo: camino\n";
+        return 1;
     }
 
     try {
@@ -28,16 +28,16 @@ int main(int argc, char* argv[]) {
         if (algoritmo == "bb") {
             resultado = ramificacionPoda(costes);
         } else if (algoritmo == "nn") {
-    	    resultado = vecinoMasCercano(costes);
-	} else if (algoritmo == "2opt") {
-    	    const Resultado inicial = vecinoMasCercano(costes);
-    	    resultado = dosOpt(costes, inicial.ruta);
-    	    resultado.ms += inicial.ms;  // el tiempo incluye construir la ruta inicial
-	} else if (algoritmo == "aprox") {
-    	    resultado = aproximacionArbol(costes);
-	} else if (algoritmo == "fuerza") {
-    	    resultado = fuerzaBruta(costes);
-	} else {
+            resultado = vecinoMasCercano(costes);
+        } else if (algoritmo == "2opt") {
+            const Resultado inicial = vecinoMasCercano(costes);
+            resultado = dosOpt(costes, inicial.ruta);
+            resultado.ms += inicial.ms;  // el tiempo incluye construir la ruta inicial
+        } else if (algoritmo == "aprox") {
+            resultado = aproximacionArbol(costes);
+        } else if (algoritmo == "fuerza") {
+            resultado = fuerzaBruta(costes);
+        } else {
             const auto inicio = std::chrono::steady_clock::now();
             resultado.ruta.resize(circuitos.size());
             std::iota(resultado.ruta.begin(), resultado.ruta.end(), 0);
