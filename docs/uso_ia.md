@@ -13,3 +13,4 @@
 | 2026-12-18 | A | Claude | Scripts de descarga y preparación de datos | Usado tal cual; apunté la fecha de descarga en el README | Número de carreras por temporada y km de 2026 con ./tsp |
 | 2026-12-19 | A | Claude | Aproximación por árbol (Prim + preorden) y su cota en el modelo camino | Usado tal cual tras entender la demostración de la cota | tests/test_aproximacion.cpp |
 | 2026-12-19 | B | ChatGPT | Corregir la comprobación de comandos de `main.cpp` y mejorar la ramificación y poda: cota con el árbol de Prim, candidatos por distancia, ruta inicial con 2-opt y descarte de prefijos que llegan al mismo estado con más coste | Código generado por ChatGPT, usado tal cual | `tests/test_ramificacion_poda.cpp`: 20 subconjuntos frente a fuerza bruta y óptimos de 2026 (52.924,2 y 54.693,1 km) |
+| 2026-12-19 | A | Claude | Integración de nn, 2opt, aprox y fuerza en main.cpp | Adaptado al main.cpp de B | Tabla de valores esperados del paso 7 |
