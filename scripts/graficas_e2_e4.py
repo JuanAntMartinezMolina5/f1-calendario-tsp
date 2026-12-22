@@ -3,7 +3,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
-from experimentos_b import RAIZ, RESULTADOS, leer_csv, METODOS
+from experimentos_e2_e4 import RAIZ, RESULTADOS, leer_csv, METODOS
 
 FIGURAS = RAIZ / "figures"
 AZUL, NARANJA, VERDE, MORADO, GRIS = "#257de0", "#f47230", "#008073", "#8053ad", "#526983"

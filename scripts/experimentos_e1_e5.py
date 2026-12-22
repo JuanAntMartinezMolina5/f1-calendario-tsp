@@ -1,4 +1,4 @@
-"""Experimentos de la Persona A.
+"""Experimentos de Juan Antonio.
 E1: km del calendario en orden oficial frente al óptimo, en cada temporada.
 E5: 2026 planificado (24 carreras) frente a 2026 disputado (23 carreras).
 Ejecuta ./tsp y guarda los resultados en results/E1.csv y results/E5.csv."""
