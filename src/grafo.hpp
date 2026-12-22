@@ -18,7 +18,7 @@ struct Resultado {
     double ms;              // tiempo del algoritmo en milisegundos
 };
 
-// ---- Persona B: lectura de datos y matriz de costes ----
+// ---- Raquel: lectura de datos, matriz de costes y métodos exactos ----
 std::vector<Circuito> leerCalendario(const std::string& fichero);
 Matriz matrizCostes(const std::vector<Circuito>& circuitos);
 double kmRuta(const Matriz& C, const std::vector<int>& ruta);
@@ -26,7 +26,7 @@ Resultado ramificacionPoda(const Matriz& C);
 bool verificarFloyd(const Matriz& C);
 Resultado heldKarp(const Matriz& C);
 Resultado ramificacionPodaRestricciones(const Matriz& C, const std::vector<Circuito>& circuitos, int nivel);
-// ---- Persona A: árbol de expansión mínimo y heurísticas ----
+// ---- Juan Antonio: árbol de expansión mínimo, heurísticas y ciclo ----
 // Coste del árbol de expansión mínimo (Prim) del subconjunto `nodos`
 double costeMST(const Matriz& C, const std::vector<int>& nodos);
 // Heurísticas del modelo camino (extremos 0 y n-1 fijos)

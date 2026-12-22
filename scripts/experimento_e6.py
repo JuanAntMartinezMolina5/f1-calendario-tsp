@@ -1,4 +1,4 @@
-"""Experimento E6 (Persona A): modelo camino frente a modelo ciclo.
+"""Experimento E6 (Juan Antonio): modelo camino frente a modelo ciclo.
 ¿Cambia la conclusión si la temporada vuelve al circuito de salida?
 Ejecuta ./tsp con el orden oficial y el óptimo en los dos modelos, guarda
 results/E6.csv, dibuja figures/E6_ahorro.png y escribe la tabla para la memoria."""

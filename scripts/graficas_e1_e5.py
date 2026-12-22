@@ -1,4 +1,4 @@
-"""Gráficas y tablas de los experimentos E1 y E5 (Persona A).
+"""Gráficas y tablas de los experimentos E1 y E5 (Juan Antonio).
 Lee results/E1.csv y results/E5.csv y guarda las figuras en figures/."""
 import csv
 from pathlib import Path
